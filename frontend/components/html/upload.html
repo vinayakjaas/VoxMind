@@ -1,0 +1,100 @@
+<!-- ═══════════════════════════════════════════════════════
+     COMPONENT: Upload View
+     CSS: components/css/upload.css
+     JS:  components/js/upload.js
+     ══════════════════════════════════════════════════════ -->
+<section id="view-upload" class="view">
+    <header class="view-header">
+        <div>
+            <h2 class="view-title">Upload Audio</h2>
+            <p class="view-subtitle">Upload a conversation recording for AI analysis</p>
+        </div>
+    </header>
+
+    <div class="upload-container">
+        <!-- Dropzone -->
+        <div class="upload-dropzone" id="upload-dropzone">
+            <div class="dropzone-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+            </div>
+            <h3>Drop your audio file here</h3>
+            <p>or click to browse</p>
+            <span class="dropzone-formats">WAV, MP3, M4A, FLAC, OGG, WebM — up to 500 MB</span>
+            <input type="file" id="file-input" accept=".wav,.mp3,.m4a,.flac,.ogg,.webm,.aac,.wma" hidden />
+        </div>
+
+        <!-- Upload Form (shown after file selected) -->
+        <div class="upload-form" id="upload-form" style="display:none;">
+            <!-- Selected File Info -->
+            <div class="selected-file" id="selected-file-info">
+                <div class="file-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z" />
+                        <path d="M19 10v2a7 7 0 01-14 0v-2" />
+                    </svg>
+                </div>
+                <div class="file-details">
+                    <span class="file-name" id="selected-file-name"></span>
+                    <span class="file-size" id="selected-file-size"></span>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="clearFileSelection()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Title -->
+            <div class="form-group">
+                <label for="upload-title">Title (optional)</label>
+                <input type="text" id="upload-title" class="form-input" placeholder="My meeting recording..." />
+            </div>
+
+            <!-- Language + Skip Analysis -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="upload-language">Language</label>
+                    <select id="upload-language" class="form-input">
+                        <option value="">Auto-detect</option>
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="ja">Japanese</option>
+                        <option value="zh">Chinese</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="upload-skip-analysis" />
+                        Skip LLM Analysis
+                    </label>
+                    <span class="form-hint">Faster — transcription only</span>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <button class="btn btn-primary btn-lg" id="upload-submit" onclick="submitUpload()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                Upload &amp; Process
+            </button>
+
+            <!-- Progress -->
+            <div class="upload-progress" id="upload-progress" style="display:none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-text" id="progress-text">Uploading...</span>
+            </div>
+        </div>
+    </div>
+</section>

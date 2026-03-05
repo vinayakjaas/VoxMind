@@ -1,0 +1,160 @@
+/* ═══════════════════════════════════════════════════════
+   COMPONENT CSS: upload.css
+   Dropzone, upload form, selected file, progress bar
+   ══════════════════════════════════════════════════════ */
+
+/* ─── Upload Container ──────────────────────────────── */
+.upload-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ─── Dropzone ──────────────────────────────────────── */
+.upload-dropzone {
+    border: 2px dashed rgba(129, 140, 248, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 56px 32px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out);
+    background: var(--gradient-card);
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-dropzone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-glow);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.drag-over {
+    border-color: var(--accent-indigo);
+    background: rgba(129, 140, 248, 0.06);
+    box-shadow: var(--shadow-glow);
+}
+
+.upload-dropzone:hover::before,
+.upload-dropzone.drag-over::before {
+    opacity: 1;
+}
+
+.dropzone-icon {
+    margin-bottom: 16px;
+    color: var(--accent-indigo);
+    position: relative;
+    z-index: 1;
+}
+
+.upload-dropzone h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+}
+
+.upload-dropzone p {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    position: relative;
+    z-index: 1;
+}
+
+.dropzone-formats {
+    display: block;
+    margin-top: 16px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+}
+
+/* ─── Upload Form ───────────────────────────────────── */
+.upload-form {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ─── Selected File Info ────────────────────────────── */
+.selected-file {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-md);
+}
+
+.file-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: rgba(129, 140, 248, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-indigo);
+    flex-shrink: 0;
+}
+
+.file-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.file-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.file-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-size {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* ─── Upload Progress ───────────────────────────────── */
+.upload-progress {
+    margin-top: 8px;
+}
+
+.progress-bar {
+    height: 6px;
+    background: var(--bg-base);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-brand);
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.5s var(--ease-out);
+}
+
+.progress-text {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    text-align: center;
+}

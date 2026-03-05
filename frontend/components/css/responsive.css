@@ -1,0 +1,137 @@
+/* ═══════════════════════════════════════════════════════
+   COMPONENT CSS: responsive.css
+   Responsive breakpoints for tablet and mobile
+   ══════════════════════════════════════════════════════ */
+
+/* ─── Tablet (≤ 900px) ──────────────────────────────── */
+@media (max-width: 900px) {
+    :root {
+        --sidebar-width: 64px;
+    }
+
+    .sidebar-brand {
+        padding: 16px 12px;
+        justify-content: center;
+    }
+
+    .brand-name {
+        display: none;
+    }
+
+    .brand-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .nav-btn span {
+        display: none;
+    }
+
+    .nav-btn {
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .nav-btn.active::before {
+        display: none;
+    }
+
+    .health-indicator .health-text {
+        display: none;
+    }
+
+    .sidebar-footer {
+        padding: 12px;
+        justify-content: center;
+        display: flex;
+    }
+
+    .main-content {
+        padding: 24px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .view-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .view-actions {
+        width: 100%;
+    }
+
+    .transcript-segment {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .seg-speaker,
+    .seg-time {
+        min-width: 0;
+    }
+}
+
+/* ─── Mobile (≤ 600px) ──────────────────────────────── */
+@media (max-width: 600px) {
+    :root {
+        --sidebar-width: 0px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        width: 240px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-value {
+        font-size: 1.3rem;
+    }
+
+    .detail-tabs {
+        gap: 0;
+    }
+
+    .tab-btn {
+        padding: 8px 12px;
+        font-size: 0.78rem;
+    }
+
+    .upload-dropzone {
+        padding: 36px 20px;
+    }
+
+    .conversation-card {
+        padding: 14px;
+    }
+}
+
+/* ─── Extra Small (≤ 400px) ─────────────────────────── */
+@media (max-width: 400px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .meta-chip {
+        font-size: 0.72rem;
+        padding: 4px 10px;
+    }
+}

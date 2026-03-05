@@ -1,0 +1,36 @@
+<!-- ═══════════════════════════════════════════════════════
+     COMPONENT: Conversations List View
+     CSS: components/css/conversations.css
+     JS:  components/js/conversations.js
+     ══════════════════════════════════════════════════════ -->
+<section id="view-conversations" class="view">
+    <header class="view-header">
+        <div>
+            <h2 class="view-title">Conversations</h2>
+            <p class="view-subtitle">All uploaded conversations and their analysis</p>
+        </div>
+        <div class="view-actions">
+            <!-- Search Box -->
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="text" id="search-input" class="form-input" placeholder="Search conversations..."
+                    oninput="handleSearch()" />
+            </div>
+            <!-- Status Filter -->
+            <select id="status-filter" class="form-input" onchange="handleFilter()">
+                <option value="">All Status</option>
+                <option value="completed">Completed</option>
+                <option value="transcribing">Transcribing</option>
+                <option value="analyzing">Analyzing</option>
+                <option value="uploaded">Uploaded</option>
+                <option value="failed">Failed</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Conversation Cards Container -->
+    <div id="conversations-list" class="conversation-list"></div>
+</section>

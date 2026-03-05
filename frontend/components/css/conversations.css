@@ -1,0 +1,193 @@
+/* ═══════════════════════════════════════════════════════
+   COMPONENT CSS: conversations.css
+   Conversation list, cards, status badges, empty state
+   ══════════════════════════════════════════════════════ */
+
+/* ─── Conversation List ─────────────────────────────── */
+.conversation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ─── Conversation Card ─────────────────────────────── */
+.conversation-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.conversation-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-card);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.conversation-card:hover {
+    border-color: var(--border-accent);
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+}
+
+.conversation-card:hover::before {
+    opacity: 1;
+}
+
+/* ─── Card Inner Elements ───────────────────────────── */
+.conv-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: rgba(129, 140, 248, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.conv-icon svg {
+    width: 22px;
+    height: 22px;
+    color: var(--accent-indigo);
+}
+
+.conv-info {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.conv-title {
+    font-weight: 600;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.conv-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+}
+
+.conv-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ─── Status Badges ─────────────────────────────────── */
+.status-badge {
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.status-badge.completed {
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--accent-emerald);
+}
+
+.status-badge.transcribing {
+    background: rgba(34, 211, 238, 0.12);
+    color: var(--accent-cyan);
+    animation: pulse 2s infinite;
+}
+
+.status-badge.analyzing {
+    background: rgba(129, 140, 248, 0.12);
+    color: var(--accent-indigo);
+    animation: pulse 2s infinite;
+}
+
+.status-badge.uploaded {
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--text-secondary);
+}
+
+.status-badge.failed {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--accent-red);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* ─── Chevron Arrow ─────────────────────────────────── */
+.conv-arrow {
+    color: var(--text-muted);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.2s;
+}
+
+.conversation-card:hover .conv-arrow {
+    transform: translateX(4px);
+    color: var(--accent-indigo);
+}
+
+.conv-arrow svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ─── Empty State ───────────────────────────────────── */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 24px;
+    color: var(--text-muted);
+    text-align: center;
+    gap: 12px;
+}
+
+.empty-state svg {
+    opacity: 0.3;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.empty-state span {
+    font-size: 0.85rem;
+}

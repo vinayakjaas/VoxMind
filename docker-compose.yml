@@ -1,0 +1,41 @@
+# docker-compose.yml - Chordy Services
+# Run: docker-compose up -d
+
+version: "3.9"
+
+services:
+  # --- PostgreSQL Database ---
+  postgres:
+    image: postgres:16-alpine
+    container_name: chordy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chordy_db
+      POSTGRES_USER: chordy
+      POSTGRES_PASSWORD: chordy_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - chordy_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chordy -d chordy_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # --- Redis (optional, for Celery task queue) ---
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: chordy-redis
+  #   restart: unless-stopped
+  #   ports:
+  #     - "6379:6379"
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 5
+
+volumes:
+  chordy_pgdata:
+    driver: local

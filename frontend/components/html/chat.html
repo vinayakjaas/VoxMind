@@ -1,0 +1,88 @@
+<!-- ═══════════════════════════════════════════════════════
+     COMPONENT: Chat Widget (RAG-based Q&A)
+     CSS: components/css/chat.css
+     JS:  components/js/chat.js
+     ══════════════════════════════════════════════════════ -->
+
+<!-- Floating Chat Button -->
+<button class="chat-fab" id="chat-fab" onclick="toggleChat()" title="Chat with your transcripts">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" />
+        <path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" />
+    </svg>
+    <span class="chat-fab-badge"></span>
+</button>
+
+<!-- Chat Window -->
+<div class="chat-window" id="chat-window">
+    <!-- Header -->
+    <div class="chat-header">
+        <div class="chat-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z" />
+                <path d="M19 10v2a7 7 0 01-14 0v-2" />
+            </svg>
+        </div>
+        <div class="chat-header-info">
+            <div class="chat-header-title">Chordy Assistant</div>
+            <div class="chat-header-subtitle">Ask about your conversations</div>
+        </div>
+        <div class="chat-header-actions">
+            <button class="chat-header-btn" onclick="reindexChat()" title="Re-index conversations">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10" />
+                    <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
+                </svg>
+            </button>
+            <button class="chat-header-btn" onclick="clearChat()" title="Clear chat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6" />
+                    <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Conversation Scope Selector -->
+    <div class="chat-scope">
+        <span class="chat-scope-label">Scope:</span>
+        <select id="chat-scope-select">
+            <option value="">All conversations</option>
+        </select>
+    </div>
+
+    <!-- Messages -->
+    <div class="chat-messages" id="chat-messages">
+        <!-- Messages populate here via JS -->
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-container">
+        <div class="chat-input-wrapper">
+            <textarea class="chat-input" id="chat-input" placeholder="Ask about your conversations..." rows="1"
+                onkeydown="handleChatKeydown(event)"></textarea>
+            <button class="chat-send-btn" id="chat-send-btn" onclick="sendChatMessage()" title="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+            </button>
+        </div>
+        <!-- Quick Action Buttons -->
+        <div class="chat-quick-actions" id="chat-quick-actions">
+            <button class="chat-quick-btn" onclick="askQuickQuestion('What were the main topics discussed?')">📝
+                Topics</button>
+            <button class="chat-quick-btn" onclick="askQuickQuestion('Summarize the key points')">✨ Summary</button>
+            <button class="chat-quick-btn" onclick="askQuickQuestion('What action items were mentioned?')">📋
+                Actions</button>
+            <button class="chat-quick-btn" onclick="askQuickQuestion('How was the overall sentiment?')">😊
+                Sentiment</button>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="chat-status">
+        <span><span class="chat-status-dot"></span> <span id="chat-rag-status">Loading...</span></span>
+        <span id="chat-index-count">—</span>
+    </div>
+</div>

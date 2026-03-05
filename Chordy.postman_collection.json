@@ -1,0 +1,613 @@
+{
+    "info": {
+        "name": "Chordy API",
+        "_postman_id": "chordy-api-collection",
+        "description": "🎙 Chordy — Open-Source Conversation Intelligence System\n\nAll API endpoints. Server must be running at http://localhost:8000\n\n**Quick Start:**\n1. Run GET /health to check services\n2. Run POST /api/conversations/upload with form-data (audio file)\n3. Poll GET /api/conversations/{id} for processing status\n4. GET /api/conversations/{id}/analysis for results",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8000",
+            "type": "string"
+        },
+        {
+            "key": "conversationId",
+            "value": "PASTE_CONVERSATION_ID_HERE",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "🏥 Health",
+            "item": [
+                {
+                    "name": "Root",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                ""
+                            ]
+                        },
+                        "description": "Basic API info"
+                    }
+                },
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/health",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "health"
+                            ]
+                        },
+                        "description": "Check all service health: DB, Ollama, Whisper, FAISS"
+                    }
+                },
+                {
+                    "name": "System Stats",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/stats",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "stats"
+                            ]
+                        },
+                        "description": "Total conversations, processing count, FAISS speaker count"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "🎙 Audio Upload",
+            "item": [
+                {
+                    "name": "Upload Audio (Async) ⭐",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/upload",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "upload"
+                            ]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "audio",
+                                    "type": "file",
+                                    "src": [],
+                                    "description": "⚠️ REQUIRED: Select your audio file here (WAV, MP3, M4A, FLAC, OGG, WebM)"
+                                },
+                                {
+                                    "key": "title",
+                                    "value": "My Test Conversation",
+                                    "type": "text",
+                                    "description": "Optional: Title for the conversation"
+                                },
+                                {
+                                    "key": "language",
+                                    "value": "en",
+                                    "type": "text",
+                                    "description": "Optional: Language code. Leave blank for auto-detect"
+                                },
+                                {
+                                    "key": "skip_speaker_id",
+                                    "value": "true",
+                                    "type": "text",
+                                    "description": "Set true to skip speaker identification (faster)"
+                                },
+                                {
+                                    "key": "skip_analysis",
+                                    "value": "true",
+                                    "type": "text",
+                                    "description": "Set true to skip LLM analysis (fastest, just transcribe)"
+                                }
+                            ]
+                        },
+                        "description": "Upload audio file. Processing runs in background.\n\n⚠️ IMPORTANT — How to set up in Postman:\n1. Select Body tab\n2. Click 'form-data' radio button\n3. Add key 'audio', change TYPE dropdown from Text → File\n4. Click 'Select Files' and pick your audio file\n5. Add other text fields as needed\n\nReturns conversation record immediately with status='uploaded'.\nPoll GET /api/conversations/{id} to check progress."
+                    }
+                },
+                {
+                    "name": "Upload Audio (Sync - For Testing)",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/upload-sync",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "upload-sync"
+                            ]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "audio",
+                                    "type": "file",
+                                    "src": [],
+                                    "description": "⚠️ REQUIRED: Select your audio file (change type to File)"
+                                },
+                                {
+                                    "key": "title",
+                                    "value": "Sync Test",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "language",
+                                    "value": "en",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "skip_speaker_id",
+                                    "value": "true",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "skip_analysis",
+                                    "value": "true",
+                                    "type": "text"
+                                }
+                            ]
+                        },
+                        "description": "Synchronous upload — waits for full processing and returns all results in one response. Good for testing with small audio files."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "💬 Conversations",
+            "item": [
+                {
+                    "name": "List All Conversations",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations?page=1&page_size=20",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations"
+                            ],
+                            "query": [
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "page_size",
+                                    "value": "20"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "search",
+                                    "value": "",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Conversation Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}"
+                            ]
+                        },
+                        "description": "Get full conversation with segments and analysis.\n\nSet the conversationId variable in the collection or replace manually."
+                    }
+                },
+                {
+                    "name": "Get Transcript (JSON)",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/transcript?format=json",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "transcript"
+                            ],
+                            "query": [
+                                {
+                                    "key": "format",
+                                    "value": "json"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Transcript (Plain Text)",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/transcript?format=text",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "transcript"
+                            ],
+                            "query": [
+                                {
+                                    "key": "format",
+                                    "value": "text"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Transcript (SRT)",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/transcript?format=srt",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "transcript"
+                            ],
+                            "query": [
+                                {
+                                    "key": "format",
+                                    "value": "srt"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Conversation Title",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}"
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Updated Conversation Title\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Delete Conversation",
+                    "request": {
+                        "method": "DELETE",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "🧠 Analysis",
+            "item": [
+                {
+                    "name": "Run Analysis",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/analyze",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "analyze"
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"reanalyze\": false\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Get Full Analysis",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/analysis",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "analysis"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Summary Only",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/summary",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "summary"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Topics",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/topics",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "topics"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Pain Points",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/pain-points",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "pain-points"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Action Items",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/action-items",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "action-items"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Speaker Stats",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/conversations/{{conversationId}}/speaker-stats",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "conversations",
+                                "{{conversationId}}",
+                                "speaker-stats"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "👥 Speakers",
+            "item": [
+                {
+                    "name": "List All Speakers",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/speakers",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "speakers"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "List FAISS Embeddings",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/speakers/embeddings",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "speakers",
+                                "embeddings"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Speaker",
+                    "request": {
+                        "method": "GET",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/speakers/SPEAKER_ID_HERE",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "speakers",
+                                "SPEAKER_ID_HERE"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Speaker Name",
+                    "request": {
+                        "method": "PATCH",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/speakers/SPEAKER_ID_HERE",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "speakers",
+                                "SPEAKER_ID_HERE"
+                            ]
+                        },
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"Vinayak\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Clear All Embeddings",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{baseUrl}}/api/speakers/clear-embeddings",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "speakers",
+                                "clear-embeddings"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

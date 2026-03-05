@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chordy — Conversation Intelligence</title>
+    <meta name="description"
+        content="Open-source conversation intelligence system. Upload audio, transcribe, and analyze conversations with AI." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+    <!-- ── Component CSS (order matters: variables first) ── -->
+    <link rel="stylesheet" href="components/css/variables.css" />
+    <link rel="stylesheet" href="components/css/layout.css" />
+    <link rel="stylesheet" href="components/css/sidebar.css" />
+    <link rel="stylesheet" href="components/css/dashboard.css" />
+    <link rel="stylesheet" href="components/css/conversations.css" />
+    <link rel="stylesheet" href="components/css/upload.css" />
+    <link rel="stylesheet" href="components/css/detail.css" />
+    <link rel="stylesheet" href="components/css/toast.css" />
+    <link rel="stylesheet" href="components/css/loading.css" />
+    <link rel="stylesheet" href="components/css/chat.css" />
+    <link rel="stylesheet" href="components/css/responsive.css" />
+
+    <!-- Kept for any project-level overrides -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ══════════════════════════ SIDEBAR ══════════════════════ -->
+    <!-- Source: components/html/sidebar.html                     -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="14" stroke="url(#g1)" stroke-width="2.5" />
+                    <path d="M12 21V11l10 5-10 5z" fill="url(#g1)" />
+                    <defs>
+                        <linearGradient id="g1" x1="0" y1="0" x2="32" y2="32">
+                            <stop stop-color="#A78BFA" />
+                            <stop offset="1" stop-color="#6366F1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1 class="brand-name">Chordy</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-view="dashboard" id="nav-dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" data-view="upload" id="nav-upload">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Upload</span>
+            </button>
+            <button class="nav-btn" data-view="conversations" id="nav-conversations">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" />
+                </svg>
+                <span>Conversations</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="health-indicator" id="health-indicator">
+                <span class="health-dot"></span>
+                <span class="health-text">Checking...</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ══════════════════════════ MAIN ═════════════════════════ -->
+    <main id="main-content" class="main-content">
+
+        <!-- ── DASHBOARD VIEW ── Source: components/html/dashboard.html -->
+        <section id="view-dashboard" class="view active">
+            <header class="view-header">
+                <div>
+                    <h2 class="view-title">Dashboard</h2>
+                    <p class="view-subtitle">Overview of your conversation intelligence</p>
+                </div>
+                <button class="btn btn-primary" onclick="switchView('upload')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <line x1="12" y1="5" x2="12" y2="19" />
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    New Upload
+                </button>
+            </header>
+
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="--accent: #818CF8;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-total">—</span>
+                        <span class="stat-label">Total Conversations</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="--accent: #34D399;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-completed">—</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="--accent: #FBBF24;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="stat-processing">—</span>
+                        <span class="stat-label">Processing</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-section">
+                <h3 class="section-title">Recent Conversations</h3>
+                <div id="recent-list" class="conversation-list">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48"
+                            height="48">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" />
+                        </svg>
+                        <p>No conversations yet</p>
+                        <span>Upload an audio file to get started</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── UPLOAD VIEW ── Source: components/html/upload.html -->
+        <section id="view-upload" class="view">
+            <header class="view-header">
+                <div>
+                    <h2 class="view-title">Upload Audio</h2>
+                    <p class="view-subtitle">Upload a conversation recording for AI analysis</p>
+                </div>
+            </header>
+
+            <div class="upload-container">
+                <div class="upload-dropzone" id="upload-dropzone">
+                    <div class="dropzone-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56"
+                            height="56">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                    </div>
+                    <h3>Drop your audio file here</h3>
+                    <p>or click to browse</p>
+                    <span class="dropzone-formats">WAV, MP3, M4A, FLAC, OGG, WebM — up to 500 MB</span>
+                    <input type="file" id="file-input" accept=".wav,.mp3,.m4a,.flac,.ogg,.webm,.aac,.wma" hidden />
+                </div>
+
+                <div class="upload-form" id="upload-form" style="display:none;">
+                    <div class="selected-file" id="selected-file-info">
+                        <div class="file-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z" />
+                                <path d="M19 10v2a7 7 0 01-14 0v-2" />
+                            </svg>
+                        </div>
+                        <div class="file-details">
+                            <span class="file-name" id="selected-file-name"></span>
+                            <span class="file-size" id="selected-file-size"></span>
+                        </div>
+                        <button class="btn btn-ghost btn-sm" onclick="clearFileSelection()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                                height="16">
+                                <line x1="18" y1="6" x2="6" y2="18" />
+                                <line x1="6" y1="6" x2="18" y2="18" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="upload-title">Title (optional)</label>
+                        <input type="text" id="upload-title" class="form-input" placeholder="My meeting recording..." />
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="upload-language">Language</label>
+                            <select id="upload-language" class="form-input">
+                                <option value="">Auto-detect</option>
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                                <option value="ja">Japanese</option>
+                                <option value="zh">Chinese</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="upload-skip-analysis" />
+                                Skip LLM Analysis
+                            </label>
+                            <span class="form-hint">Faster — transcription only</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg" id="upload-submit" onclick="submitUpload()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"
+                            height="20">
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        Upload &amp; Process
+                    </button>
+
+                    <div class="upload-progress" id="upload-progress" style="display:none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <span class="progress-text" id="progress-text">Uploading...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CONVERSATIONS VIEW ── Source: components/html/conversations.html -->
+        <section id="view-conversations" class="view">
+            <header class="view-header">
+                <div>
+                    <h2 class="view-title">Conversations</h2>
+                    <p class="view-subtitle">All uploaded conversations and their analysis</p>
+                </div>
+                <div class="view-actions">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18"
+                            height="18">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" id="search-input" class="form-input" placeholder="Search conversations..."
+                            oninput="handleSearch()" />
+                    </div>
+                    <select id="status-filter" class="form-input" onchange="handleFilter()">
+                        <option value="">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="transcribing">Transcribing</option>
+                        <option value="analyzing">Analyzing</option>
+                        <option value="uploaded">Uploaded</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                </div>
+            </header>
+            <div id="conversations-list" class="conversation-list"></div>
+        </section>
+
+        <!-- ── CONVERSATION DETAIL VIEW ── Source: components/html/detail.html -->
+        <section id="view-detail" class="view">
+            <header class="view-header">
+                <button class="btn btn-ghost" onclick="switchView('conversations')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                    Back
+                </button>
+                <div id="detail-header-info">
+                    <h2 class="view-title" id="detail-title">—</h2>
+                    <p class="view-subtitle" id="detail-subtitle">—</p>
+                </div>
+                <div class="detail-status-badge" id="detail-status-badge"></div>
+            </header>
+
+            <div class="detail-meta" id="detail-meta">
+                <div class="meta-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14"
+                        height="14">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    <span id="detail-duration">—</span>
+                </div>
+                <div class="meta-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14"
+                        height="14">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path
+                            d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                    </svg>
+                    <span id="detail-language">—</span>
+                </div>
+                <div class="meta-chip">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14"
+                        height="14">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                    <span id="detail-date">—</span>
+                </div>
+            </div>
+
+            <div class="detail-tabs">
+                <button class="tab-btn active" data-tab="transcript"
+                    onclick="switchTab('transcript')">Transcript</button>
+                <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')">Summary</button>
+                <button class="tab-btn" data-tab="topics" onclick="switchTab('topics')">Topics</button>
+                <button class="tab-btn" data-tab="emotions" onclick="switchTab('emotions')">Emotions</button>
+                <button class="tab-btn" data-tab="intents" onclick="switchTab('intents')">Intents</button>
+                <button class="tab-btn" data-tab="pain-points" onclick="switchTab('pain-points')">Pain Points</button>
+                <button class="tab-btn" data-tab="actions" onclick="switchTab('actions')">Actions</button>
+                <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">Stats</button>
+            </div>
+
+            <div class="tab-content">
+                <div id="tab-transcript" class="tab-pane active"></div>
+                <div id="tab-summary" class="tab-pane"></div>
+                <div id="tab-topics" class="tab-pane"></div>
+                <div id="tab-emotions" class="tab-pane"></div>
+                <div id="tab-intents" class="tab-pane"></div>
+                <div id="tab-pain-points" class="tab-pane"></div>
+                <div id="tab-actions" class="tab-pane"></div>
+                <div id="tab-stats" class="tab-pane"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ══════════════════════════ TOAST ════════════════════════ -->
+    <!-- Source: components/html/toast.html                       -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ══════════════════════════ CHAT WIDGET ══════════════════ -->
+    <!-- Source: components/html/chat.html                        -->
+    <button class="chat-fab" id="chat-fab" onclick="toggleChat()" title="Chat with your transcripts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2v10z" />
+            <path d="M8 10h.01M12 10h.01M16 10h.01" stroke-linecap="round" />
+        </svg>
+        <span class="chat-fab-badge"></span>
+    </button>
+
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <div class="chat-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a3 3 0 00-3 3v7a3 3 0 006 0V5a3 3 0 00-3-3z" />
+                    <path d="M19 10v2a7 7 0 01-14 0v-2" />
+                </svg>
+            </div>
+            <div class="chat-header-info">
+                <div class="chat-header-title">Chordy Assistant</div>
+                <div class="chat-header-subtitle">Ask about your conversations</div>
+            </div>
+            <div class="chat-header-actions">
+                <button class="chat-header-btn" onclick="reindexChat()" title="Re-index conversations">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10" />
+                        <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
+                    </svg>
+                </button>
+                <button class="chat-header-btn" onclick="clearChat()" title="Clear chat">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="chat-scope">
+            <span class="chat-scope-label">Scope:</span>
+            <select id="chat-scope-select">
+                <option value="">All conversations</option>
+            </select>
+        </div>
+
+        <div class="chat-messages" id="chat-messages"></div>
+
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <textarea class="chat-input" id="chat-input" placeholder="Ask about your conversations..." rows="1"
+                    onkeydown="handleChatKeydown(event)"></textarea>
+                <button class="chat-send-btn" id="chat-send-btn" onclick="sendChatMessage()" title="Send">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13" />
+                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                </button>
+            </div>
+            <div class="chat-quick-actions" id="chat-quick-actions">
+                <button class="chat-quick-btn" onclick="askQuickQuestion('What were the main topics discussed?')">📝
+                    Topics</button>
+                <button class="chat-quick-btn" onclick="askQuickQuestion('Summarize the key points')">✨ Summary</button>
+                <button class="chat-quick-btn" onclick="askQuickQuestion('What action items were mentioned?')">📋
+                    Actions</button>
+                <button class="chat-quick-btn" onclick="askQuickQuestion('How was the overall sentiment?')">😊
+                    Sentiment</button>
+            </div>
+        </div>
+
+        <div class="chat-status">
+            <span><span class="chat-status-dot"></span> <span id="chat-rag-status">Loading...</span></span>
+            <span id="chat-index-count">—</span>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════ SCRIPTS ═══════════════════════ -->
+    <!-- Component JS — utilities first, then features             -->
+    <script src="components/js/utils.js"></script>
+    <script src="components/js/toast.js"></script>
+    <script src="components/js/navigation.js"></script>
+    <script src="components/js/dashboard.js"></script>
+    <script src="components/js/conversations.js"></script>
+    <script src="components/js/detail.js"></script>
+    <script src="components/js/upload.js"></script>
+    <script src="components/js/chat.js"></script>
+
+    <!-- Main application entry point (initialisation) -->
+    <script src="app.js"></script>
+
+</body>
+
+</html>

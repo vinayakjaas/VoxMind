@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Models (downloaded at runtime)
+*.pt
+*.bin
+*.onnx
+*.ct2/
+
+# Uploads & generated data
+uploads/*
+!uploads/.gitkeep
+embeddings/*.faiss
+embeddings/*.pkl
+data/sample_audio/*
+!data/sample_audio/.gitkeep
+
+# Docker
+docker-compose.override.yml
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Logs
+*.log
+logs/

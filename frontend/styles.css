@@ -1,0 +1,25 @@
+/* ═══════════════════════════════════════════════════════
+   Chordy — Project-Level Style Overrides
+   ══════════════════════════════════════════════════════
+   All core styles are now split into component files.
+   This file is loaded LAST (after component CSS) so any
+   rules here override the component defaults.
+
+   Component CSS files (loaded in index.html):
+     components/css/variables.css    — design tokens + reset
+     components/css/layout.css       — main content, views, buttons, forms
+     components/css/sidebar.css      — sidebar navigation
+     components/css/dashboard.css    — stat cards, section titles
+     components/css/conversations.css — list, cards, status badges
+     components/css/upload.css       — dropzone, form, progress
+     components/css/detail.css       — tabs, transcript, analysis cards
+     components/css/toast.css        — toast notifications
+     components/css/loading.css      — spinner, skeleton, loading center
+     components/css/chat.css         — chatbot widget
+     components/css/responsive.css   — breakpoints
+   ══════════════════════════════════════════════════════ */
+
+/*
+   Add any project-level overrides below this line.
+   These will take priority over all component styles.
+*/

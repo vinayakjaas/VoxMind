@@ -29,7 +29,6 @@
 
 ## 📖 Documentation
 
-- [**Full Roadmap**](./ROADMAP.md) — Detailed 6-week development plan
 - **API Docs** — Available at `http://localhost:8000/docs` when running
 
 ## 🚀 Quick Start
@@ -57,5 +56,5 @@ uvicorn backend.main:app --reload
 
 ---
 
-*Built by Vinayak — 2026*
-# VoxMind
+*Built by Vinayak 
+
